@@ -10,6 +10,9 @@
 * {
   box-sizing: border-box;
 }
+html {
+  scroll-behavior: smooth;
+}
 body {
   margin: 0;
   font-family: 'Segoe UI', Arial, sans-serif;
@@ -30,12 +33,24 @@ section {
 }
 h1 {
   font-size: clamp(32px, 7vw, 55px);
+  margin: 15px 0;
 }
 h2 {
   font-size: 28px;
 }
 p {
   line-height: 1.9;
+}
+.tagline {
+  font-size: 19px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+.rayan {
+  font-size: clamp(26px, 6vw, 42px);
+  font-weight: 900;
+  color: #c2185b;
+  margin-top: 45px;
 }
 button {
   background: #e83e8c;
@@ -139,67 +154,145 @@ canvas {
 .final-love {
   font-size: clamp(23px, 5vw, 38px);
   color: #d81b60;
+  font-weight: 900;
+}
+.date-card {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  max-width: 450px;
+  margin: 18px auto;
+  box-shadow: 0 5px 20px #ad326322;
+}
+.date-card h3 {
+  margin: 8px;
+  font-size: 21px;
+}
+.date-card p {
+  color: #e83e8c;
+  font-size: 23px;
+  font-weight: 800;
+  margin: 8px;
+}
+.forever {
+  font-size: 35px;
+  font-weight: 900;
+  color: #c2185b;
+  padding: 30px 0;
 }
 </style>
 </head>
 
 <body>
 
+<audio id="birthdayMusic" loop preload="none">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 <canvas id="fireworks"></canvas>
 
+<!-- FRONT PAGE -->
+
 <section class="hero" id="home">
+
   <h1>Birthday of My Bandri 🐒💗</h1>
-  <h2>Happy 21st Birthday 🎀</h2>
+
+  <h2>21st Birthday 🎂🎀</h2>
+
+  <p class="tagline">
+    One Love, One Journey and Thousand Memories... ❤️
+  </p>
+
   <div class="envelope">💌</div>
-  <button onclick="openHeart()">Open My Heart</button>
+
+  <button onclick="openHeart()">
+    Open My Heart
+  </button>
+
+  <div class="rayan">
+    FOREVER YOURS RAYAN 💌🫠♥️🫂
+  </div>
+
 </section>
 
 <main id="content" class="hidden">
 
+<!-- COUNTDOWN -->
+
 <section id="countdownSection">
+
   <h2>Counting Every Second For You 🥹💗</h2>
 
   <div class="countdown">
-    <div class="time"><span id="days">0</span>Days</div>
-    <div class="time"><span id="hours">0</span>Hours</div>
-    <div class="time"><span id="minutes">0</span>Minutes</div>
-    <div class="time"><span id="seconds">0</span>Seconds</div>
+
+    <div class="time">
+      <span id="days">0</span>Days
+    </div>
+
+    <div class="time">
+      <span id="hours">0</span>Hours
+    </div>
+
+    <div class="time">
+      <span id="minutes">0</span>Minutes
+    </div>
+
+    <div class="time">
+      <span id="seconds">0</span>Seconds
+    </div>
+
   </div>
 
   <p>23 February 2027 🎂</p>
+
   <p id="lockMessage">
     🔒 Your birthday wish is locked until your special day!
   </p>
+
 </section>
 
+<!-- REASONS -->
+
 <section>
+
   <h2>Reasons Why I Love You 💗</h2>
 
   <div class="reasons">
+
     <div class="reason">
       ❤️<br><br>
       The beautiful way you love me.
     </div>
+
     <div class="reason">
       🫂<br><br>
       Your caring and loving heart.
     </div>
+
     <div class="reason">
       🥹<br><br>
       Your adorable innocence.
     </div>
+
     <div class="reason">
       🫶🏻<br><br>
       The way you always understand me.
     </div>
+
   </div>
+
 </section>
 
+<!-- MEMORIES -->
+
 <section>
+
   <h2>Our Beautiful Memories 📸💗</h2>
+
   <p>Every moment with you is special.</p>
 
   <div class="gallery">
+
     <img src="1.jpg" alt="Our memory 1">
     <img src="2.jpg" alt="Our memory 2">
     <img src="3.jpg" alt="Our memory 3">
@@ -208,11 +301,17 @@ canvas {
     <img src="6.jpg" alt="Our memory 6">
     <img src="7.jpg" alt="Our memory 7">
     <img src="8.jpg" alt="Our memory 8">
+
   </div>
+
 </section>
 
+<!-- SECRET LETTER -->
+
 <section>
+
   <h2>A Secret Letter For You 💌</h2>
+
   <div class="envelope">💌</div>
 
   <button onclick="openLetter()">
@@ -230,9 +329,13 @@ canvas {
     <p>Forever yours 💌💗</p>
 
   </div>
+
 </section>
 
+<!-- BIRTHDAY WISH -->
+
 <section>
+
   <h2>Your Special Birthday Wish 🎂</h2>
 
   <button id="wishButton" onclick="openWish()" disabled>
@@ -267,31 +370,79 @@ canvas {
 
     <p>Forever yours. ❤️</p>
 
+    <button id="musicButton" onclick="toggleMusic()">
+      ⏸ Pause Music
+    </button>
+
+    <p id="musicStatus"></p>
+
   </div>
+
 </section>
 
+<!-- FINAL LOVE MESSAGE -->
+
 <section>
+
   <h2 class="final-love">
     I LOVEEE UUUUUUU SOOOO MUCHHHH MARYAM 🤌🏻🫠♥️💋🫂💌💗
   </h2>
+
+</section>
+
+<!-- SPECIAL DATES -->
+
+<section>
+
+  <h2>Our Special Dates 🗓️💗</h2>
+
+  <div class="date-card">
+    <h3>Our Friendship Date 🫂</h3>
+    <p>23 October 2025</p>
+  </div>
+
+  <div class="date-card">
+    <h3>Our Relationship Date 💍❤️</h3>
+    <p>31 January 2026</p>
+  </div>
+
+  <div class="date-card">
+    <h3>My Bandri's 21st Birthday 🎂🐒</h3>
+    <p>23 February 2027</p>
+  </div>
+
+  <div class="forever">
+    Forever yours 💌
+  </div>
+
 </section>
 
 </main>
 
 <script>
 
+// BIRTHDAY DATE - PAKISTAN TIME
+
 const birthday = new Date(
   "2027-02-23T00:00:00+05:00"
 ).getTime();
 
+// OPEN HEART
+
 function openHeart() {
-  document.getElementById("content").classList.remove("hidden");
+  document.getElementById("content")
+    .classList.remove("hidden");
+
   document.getElementById("countdownSection")
     .scrollIntoView({ behavior: "smooth" });
+
   floatingHearts();
 }
 
+// COUNTDOWN
+
 function updateCountdown() {
+
   const distance = Math.max(0, birthday - Date.now());
 
   document.getElementById("days").textContent =
@@ -307,52 +458,125 @@ function updateCountdown() {
     Math.floor(distance / 1000) % 60;
 
   if (Date.now() >= birthday) {
+
     document.getElementById("lockMessage").textContent =
       "It's your special day, my love! 🎂💗";
 
     const button = document.getElementById("wishButton");
+
     button.disabled = false;
     button.textContent = "💝 Open Your Birthday Wish";
+
   }
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+// SECRET LETTER
+
 function openLetter() {
-  document.getElementById("letter").classList.remove("hidden");
+
+  document.getElementById("letter")
+    .classList.remove("hidden");
+
   floatingHearts();
 }
+
+// MUSIC
+
+const music = document.getElementById("birthdayMusic");
+
+function playMusic() {
+
+  music.play().then(() => {
+
+    document.getElementById("musicButton").textContent =
+      "⏸ Pause Music";
+
+    document.getElementById("musicStatus").textContent = "";
+
+  }).catch(() => {
+
+    document.getElementById("musicButton").textContent =
+      "🎵 Play Music";
+
+    document.getElementById("musicStatus").textContent =
+      "Tap Play Music to listen. 💗";
+
+  });
+}
+
+function toggleMusic() {
+
+  if (music.paused) {
+
+    playMusic();
+
+  } else {
+
+    music.pause();
+
+    document.getElementById("musicButton").textContent =
+      "🎵 Play Music";
+
+  }
+}
+
+// OPEN BIRTHDAY WISH
 
 function openWish() {
+
   if (Date.now() < birthday) return;
 
-  document.getElementById("wish").classList.remove("hidden");
+  document.getElementById("wish")
+    .classList.remove("hidden");
+
+  playMusic();
   floatingHearts();
   startFireworks();
+
 }
 
+// FLOATING HEARTS
+
 function floatingHearts() {
+
   const emojis = ["❤️", "💗", "💕", "💖", "💌"];
 
   for (let i = 0; i < 45; i++) {
+
     setTimeout(() => {
+
       const heart = document.createElement("div");
+
       heart.className = "heart";
+
       heart.textContent =
         emojis[Math.floor(Math.random() * emojis.length)];
+
       heart.style.left = Math.random() * 95 + "vw";
-      heart.style.fontSize = (20 + Math.random() * 25) + "px";
+
+      heart.style.fontSize =
+        (20 + Math.random() * 25) + "px";
+
       document.body.appendChild(heart);
+
       setTimeout(() => heart.remove(), 5000);
+
     }, i * 100);
+
   }
 }
+
+// FIREWORKS
 
 let celebrating = false;
 
 function startFireworks() {
+
   if (celebrating) return;
+
   celebrating = true;
 
   const canvas = document.getElementById("fireworks");
@@ -362,43 +586,68 @@ function startFireworks() {
   canvas.height = window.innerHeight;
 
   let particles = [];
+
   const colors = [
-    "#ff1493", "#ff69b4", "#ffd700",
-    "#ff4444", "#ffffff", "#b85cff"
+    "#ff1493",
+    "#ff69b4",
+    "#ffd700",
+    "#ff4444",
+    "#ffffff",
+    "#b85cff"
   ];
 
   function burst() {
+
     const x = Math.random() * canvas.width;
     const y = Math.random() * canvas.height * 0.65;
 
     for (let i = 0; i < 85; i++) {
+
       const angle = Math.random() * Math.PI * 2;
       const speed = Math.random() * 5 + 1;
 
       particles.push({
+
         x, y,
+
         vx: Math.cos(angle) * speed,
+
         vy: Math.sin(angle) * speed,
+
         life: 1,
-        color: colors[Math.floor(Math.random() * colors.length)]
+
+        color: colors[
+          Math.floor(Math.random() * colors.length)
+        ]
+
       });
+
     }
+
   }
 
   const end = Date.now() + 10000;
+
   let lastBurst = 0;
 
   function animate() {
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if (Date.now() < end && Date.now() - lastBurst > 400) {
+    if (
+      Date.now() < end &&
+      Date.now() - lastBurst > 400
+    ) {
+
       burst();
       lastBurst = Date.now();
+
     }
 
     particles = particles.filter(p => p.life > 0);
 
     particles.forEach(p => {
+
       p.x += p.vx;
       p.y += p.vy;
       p.vy += 0.035;
@@ -406,25 +655,36 @@ function startFireworks() {
 
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.fillStyle = p.color;
+
       ctx.beginPath();
       ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
       ctx.fill();
+
     });
 
     ctx.globalAlpha = 1;
 
     if (Date.now() < end || particles.length) {
+
       requestAnimationFrame(animate);
+
     } else {
+
       celebrating = false;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     }
+
   }
 
   animate();
+
 }
 
 </script>
+
 </body>
 </html>
+
 
