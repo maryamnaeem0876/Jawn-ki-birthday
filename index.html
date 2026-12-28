@@ -24,7 +24,7 @@ body {
 section {
   padding: 45px 20px;
 }
-.hero {
+.hero, .lock-screen {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -40,6 +40,35 @@ h2 {
 }
 p {
   line-height: 1.9;
+}
+.password-box {
+  width: 100%;
+  max-width: 350px;
+  padding: 30px 20px;
+  border-radius: 30px;
+  background: #ffffffaa;
+  box-shadow: 0 8px 30px #ad326333;
+}
+.lock-icon {
+  font-size: 75px;
+  animation: pulse 1.5s infinite;
+}
+input {
+  width: 100%;
+  max-width: 250px;
+  padding: 15px;
+  border: 2px solid #ff9ac2;
+  border-radius: 15px;
+  outline: none;
+  font-size: 24px;
+  text-align: center;
+  letter-spacing: 8px;
+  margin: 15px 0;
+  color: #c2185b;
+}
+#error {
+  color: #d50045;
+  font-size: 15px;
 }
 .tagline {
   font-size: 19px;
@@ -191,6 +220,51 @@ canvas {
 
 <canvas id="fireworks"></canvas>
 
+<!-- PASSWORD SCREEN -->
+
+<section id="lockScreen" class="lock-screen">
+
+  <div class="password-box">
+
+    <div class="lock-icon">🔐</div>
+
+    <h2>Only For My Bandri 🐒💗</h2>
+
+    <p>Enter the secret code to open my heart.</p>
+
+    <form onsubmit="unlockWebsite(event)">
+
+      <input
+        type="password"
+        id="password"
+        placeholder="••••"
+        maxlength="4"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Secret code"
+        required
+      >
+
+      <br>
+
+      <button type="submit">
+        Unlock My Love 💌
+      </button>
+
+    </form>
+
+    <p id="error" role="alert"></p>
+
+    <p>Made with love, only for you. ❤️</p>
+
+  </div>
+
+</section>
+
+<!-- MAIN WEBSITE -->
+
+<div id="website" class="hidden">
+
 <!-- FRONT PAGE -->
 
 <section class="hero" id="home">
@@ -251,7 +325,7 @@ canvas {
 
 </section>
 
-<!-- REASONS -->
+<!-- REASONS WHY I LOVE YOU -->
 
 <section>
 
@@ -418,8 +492,43 @@ canvas {
 </section>
 
 </main>
+</div>
 
 <script>
+
+// WEBSITE PASSWORD
+
+function unlockWebsite(event) {
+
+  event.preventDefault();
+
+  const password =
+    document.getElementById("password").value;
+
+  if (password === "2023") {
+
+    document.getElementById("lockScreen")
+      .classList.add("hidden");
+
+    document.getElementById("website")
+      .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+    floatingHearts();
+
+  } else {
+
+    document.getElementById("error").textContent =
+      "Oops! Wrong code, my Bandri. Try again 🥹💗";
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("password").focus();
+
+  }
+
+}
 
 // BIRTHDAY DATE - PAKISTAN TIME
 
@@ -430,6 +539,7 @@ const birthday = new Date(
 // OPEN HEART
 
 function openHeart() {
+
   document.getElementById("content")
     .classList.remove("hidden");
 
@@ -437,6 +547,7 @@ function openHeart() {
     .scrollIntoView({ behavior: "smooth" });
 
   floatingHearts();
+
 }
 
 // COUNTDOWN
@@ -465,12 +576,16 @@ function updateCountdown() {
     const button = document.getElementById("wishButton");
 
     button.disabled = false;
-    button.textContent = "💝 Open Your Birthday Wish";
+
+    button.textContent =
+      "💝 Open Your Birthday Wish";
 
   }
+
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
 // SECRET LETTER
@@ -481,6 +596,7 @@ function openLetter() {
     .classList.remove("hidden");
 
   floatingHearts();
+
 }
 
 // MUSIC
@@ -505,6 +621,7 @@ function playMusic() {
       "Tap Play Music to listen. 💗";
 
   });
+
 }
 
 function toggleMusic() {
@@ -521,6 +638,7 @@ function toggleMusic() {
       "🎵 Play Music";
 
   }
+
 }
 
 // OPEN BIRTHDAY WISH
@@ -533,7 +651,9 @@ function openWish() {
     .classList.remove("hidden");
 
   playMusic();
+
   floatingHearts();
+
   startFireworks();
 
 }
@@ -567,6 +687,7 @@ function floatingHearts() {
     }, i * 100);
 
   }
+
 }
 
 // FIREWORKS
@@ -580,9 +701,11 @@ function startFireworks() {
   celebrating = true;
 
   const canvas = document.getElementById("fireworks");
+
   const ctx = canvas.getContext("2d");
 
   canvas.width = window.innerWidth;
+
   canvas.height = window.innerHeight;
 
   let particles = [];
@@ -599,11 +722,13 @@ function startFireworks() {
   function burst() {
 
     const x = Math.random() * canvas.width;
+
     const y = Math.random() * canvas.height * 0.65;
 
     for (let i = 0; i < 85; i++) {
 
       const angle = Math.random() * Math.PI * 2;
+
       const speed = Math.random() * 5 + 1;
 
       particles.push({
@@ -640,6 +765,7 @@ function startFireworks() {
     ) {
 
       burst();
+
       lastBurst = Date.now();
 
     }
@@ -649,15 +775,21 @@ function startFireworks() {
     particles.forEach(p => {
 
       p.x += p.vx;
+
       p.y += p.vy;
+
       p.vy += 0.035;
+
       p.life -= 0.012;
 
       ctx.globalAlpha = Math.max(0, p.life);
+
       ctx.fillStyle = p.color;
 
       ctx.beginPath();
+
       ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+
       ctx.fill();
 
     });
@@ -686,5 +818,6 @@ function startFireworks() {
 
 </body>
 </html>
+
 
 
