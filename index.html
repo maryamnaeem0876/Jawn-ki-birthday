@@ -1,1 +1,430 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday of My Bandri 🐒💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe4ef, #ffc0d9, #fff0f5);
+  color: #8e2456;
+  text-align: center;
+  font-weight: 600;
+}
+section {
+  padding: 45px 20px;
+}
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+h1 {
+  font-size: clamp(32px, 7vw, 55px);
+}
+h2 {
+  font-size: 28px;
+}
+p {
+  line-height: 1.9;
+}
+button {
+  background: #e83e8c;
+  color: white;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #e83e8c44;
+}
+button:hover {
+  background: #c92570;
+}
+button:disabled {
+  background: #b58a9f;
+  cursor: not-allowed;
+}
+.envelope {
+  font-size: 90px;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  50% { transform: scale(1.15); }
+}
+.hidden {
+  display: none !important;
+}
+.card {
+  background: #ffffffdd;
+  border-radius: 25px;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 700px;
+  box-shadow: 0 8px 25px #ad326322;
+}
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.time {
+  background: white;
+  padding: 15px;
+  border-radius: 18px;
+  min-width: 70px;
+}
+.time span {
+  display: block;
+  font-size: 28px;
+  color: #e83e8c;
+}
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 700px;
+  margin: auto;
+}
+.reason {
+  background: white;
+  padding: 25px 12px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px #ad326322;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 750px;
+  margin: auto;
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border: 5px solid white;
+  border-radius: 20px;
+}
+.heart {
+  position: fixed;
+  bottom: -50px;
+  pointer-events: none;
+  animation: floatUp 5s linear forwards;
+  z-index: 10;
+}
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+.final-love {
+  font-size: clamp(23px, 5vw, 38px);
+  color: #d81b60;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<section class="hero" id="home">
+  <h1>Birthday of My Bandri 🐒💗</h1>
+  <h2>Happy 21st Birthday 🎀</h2>
+  <div class="envelope">💌</div>
+  <button onclick="openHeart()">Open My Heart</button>
+</section>
+
+<main id="content" class="hidden">
+
+<section id="countdownSection">
+  <h2>Counting Every Second For You 🥹💗</h2>
+
+  <div class="countdown">
+    <div class="time"><span id="days">0</span>Days</div>
+    <div class="time"><span id="hours">0</span>Hours</div>
+    <div class="time"><span id="minutes">0</span>Minutes</div>
+    <div class="time"><span id="seconds">0</span>Seconds</div>
+  </div>
+
+  <p>23 February 2027 🎂</p>
+  <p id="lockMessage">
+    🔒 Your birthday wish is locked until your special day!
+  </p>
+</section>
+
+<section>
+  <h2>Reasons Why I Love You 💗</h2>
+
+  <div class="reasons">
+    <div class="reason">
+      ❤️<br><br>
+      The beautiful way you love me.
+    </div>
+    <div class="reason">
+      🫂<br><br>
+      Your caring and loving heart.
+    </div>
+    <div class="reason">
+      🥹<br><br>
+      Your adorable innocence.
+    </div>
+    <div class="reason">
+      🫶🏻<br><br>
+      The way you always understand me.
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Our Beautiful Memories 📸💗</h2>
+  <p>Every moment with you is special.</p>
+
+  <div class="gallery">
+    <img src="1.jpg" alt="Our memory 1">
+    <img src="2.jpg" alt="Our memory 2">
+    <img src="3.jpg" alt="Our memory 3">
+    <img src="4.jpg" alt="Our memory 4">
+    <img src="5.jpg" alt="Our memory 5">
+    <img src="6.jpg" alt="Our memory 6">
+    <img src="7.jpg" alt="Our memory 7">
+    <img src="8.jpg" alt="Our memory 8">
+  </div>
+</section>
+
+<section>
+  <h2>A Secret Letter For You 💌</h2>
+  <div class="envelope">💌</div>
+
+  <button onclick="openLetter()">
+    Open Secret Letter 💗
+  </button>
+
+  <div id="letter" class="card hidden">
+
+    <p>Maryam 💗, I love you so much 🫠. I fight with you a lot too 😭, but all of this is only with you ♥️, so please don't take it the wrong way and always stay loving with me 🫂.</p>
+
+    <p>When you listen to me, it makes me really happy 💗. Show your right over me, just like I show mine over you ♥️. And for you, I can fight with everyone, I just can't fight with you 😭, that's why I love you so much 🫠.</p>
+
+    <p>I love you sooo much my jaan 💋, my bandri 💗, my bacha 🫂, my moto ♥️.</p>
+
+    <p>Forever yours 💌💗</p>
+
+  </div>
+</section>
+
+<section>
+  <h2>Your Special Birthday Wish 🎂</h2>
+
+  <button id="wishButton" onclick="openWish()" disabled>
+    🔒 Birthday Wish Locked
+  </button>
+
+  <div id="wish" class="card hidden">
+
+    <h2>Happy 21st Birthday, My Love! 🎂❤️</h2>
+
+    <p>My dearest Maryam, 🥹💗</p>
+
+    <p>You are such an amazing girl, and I love you so much. You are my jaan, my happiness and my favourite person in this whole world. ❤️</p>
+
+    <p>I have so much love for you, and I really want to take this beautiful relationship all the way to Nikah, InshaAllah. 🤲🏻💍</p>
+
+    <p>Whenever life gives me a choice, I will always choose YOU. No matter what happens, my choice will always be you. 🫶🏻❤️</p>
+
+    <p>And listen, you have so many nakhray 😂😂, you are so stubborn sometimes 😭😂, but honestly, you are the cutest girl ever! You are just too adorable. 🥹💕</p>
+
+    <p>Your smile makes me happy, your care means everything to me, and the way you love me is something I never want to lose. 🤌🏻❤️</p>
+
+    <p>I pray that Allah gives you endless happiness, success, good health and everything your heart wishes for. May all your dreams come true. Ameen. 🤲🏻✨</p>
+
+    <p>Keep smiling, keep being the cute and crazy girl you are. Never change, my C Bandri! 🐒😂💗</p>
+
+    <p>I love you more than words can explain. ❤️</p>
+
+    <p>Happy Birthday once again, my princess, my jaan, my forever favourite girl! 👑🎀</p>
+
+    <p>InshaAllah, one day we will celebrate all your birthdays together, as husband and wife. 💍🥹</p>
+
+    <p>Forever yours. ❤️</p>
+
+  </div>
+</section>
+
+<section>
+  <h2 class="final-love">
+    I LOVEEE UUUUUUU SOOOO MUCHHHH MARYAM 🤌🏻🫠♥️💋🫂💌💗
+  </h2>
+</section>
+
+</main>
+
+<script>
+
+const birthday = new Date(
+  "2027-02-23T00:00:00+05:00"
+).getTime();
+
+function openHeart() {
+  document.getElementById("content").classList.remove("hidden");
+  document.getElementById("countdownSection")
+    .scrollIntoView({ behavior: "smooth" });
+  floatingHearts();
+}
+
+function updateCountdown() {
+  const distance = Math.max(0, birthday - Date.now());
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor(distance / 3600000) % 24;
+
+  document.getElementById("minutes").textContent =
+    Math.floor(distance / 60000) % 60;
+
+  document.getElementById("seconds").textContent =
+    Math.floor(distance / 1000) % 60;
+
+  if (Date.now() >= birthday) {
+    document.getElementById("lockMessage").textContent =
+      "It's your special day, my love! 🎂💗";
+
+    const button = document.getElementById("wishButton");
+    button.disabled = false;
+    button.textContent = "💝 Open Your Birthday Wish";
+  }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function openLetter() {
+  document.getElementById("letter").classList.remove("hidden");
+  floatingHearts();
+}
+
+function openWish() {
+  if (Date.now() < birthday) return;
+
+  document.getElementById("wish").classList.remove("hidden");
+  floatingHearts();
+  startFireworks();
+}
+
+function floatingHearts() {
+  const emojis = ["❤️", "💗", "💕", "💖", "💌"];
+
+  for (let i = 0; i < 45; i++) {
+    setTimeout(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent =
+        emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 95 + "vw";
+      heart.style.fontSize = (20 + Math.random() * 25) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, i * 100);
+  }
+}
+
+let celebrating = false;
+
+function startFireworks() {
+  if (celebrating) return;
+  celebrating = true;
+
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+  const colors = [
+    "#ff1493", "#ff69b4", "#ffd700",
+    "#ff4444", "#ffffff", "#b85cff"
+  ];
+
+  function burst() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.65;
+
+    for (let i = 0; i < 85; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 5 + 1;
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  }
+
+  const end = Date.now() + 10000;
+  let lastBurst = 0;
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (Date.now() < end && Date.now() - lastBurst > 400) {
+      burst();
+      lastBurst = Date.now();
+    }
+
+    particles = particles.filter(p => p.life > 0);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.035;
+      p.life -= 0.012;
+
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+
+    if (Date.now() < end || particles.length) {
+      requestAnimationFrame(animate);
+    } else {
+      celebrating = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  animate();
+}
+
+</script>
+</body>
+</html>
+
